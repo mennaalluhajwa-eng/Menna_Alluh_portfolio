@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 1. تحميل أصوات النقرة والانتصار فقط
     const captureSound = new Audio('sounds/capture.mp3');
-    const CheckmateheckmateSound = new Audio('sounds/checkmate.mp3');
+    const checkmateSound = new Audio('sounds/Checkmate.mp3');
 
     captureSound.volume = 0.4;       // صوت النقرة الخشبية الحادة
     checkmateSound.volume = 0.85;    // صوت Clyde الفخم
