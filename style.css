@@ -1,0 +1,784 @@
+/* ================= Base Variables & Palette ================= */
+:root {
+    --bistre: #210100;      /* Dark luxury background */
+    --garnet: #8C0902;      /* Hover glow & Accents */
+    --indian-red: #B14A36;  /* Secondary Accents */
+    --goldfinch: #E6A341;   /* Golden Highlights */
+    --butter: #FECE79;      /* Main Text Color */
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+    --font-vintage: 'Cormorant Garamond', serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bistre);
+    color: var(--butter);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none; /* Hide default cursor */
+}
+
+a { text-decoration: none; color: inherit; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+/* ================= Micro-Interactions (Cursor & Progress) ================= */
+.cursor-dot, .cursor-outline {
+    position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+    border-radius: 50%; z-index: 9999; pointer-events: none;
+}
+.cursor-dot { width: 8px; height: 8px; background-color: var(--goldfinch); }
+.cursor-outline { width: 30px; height: 30px; border: 1px solid var(--garnet); }
+.cursor-outline.hovering {
+    width: 50px; height: 50px;
+    background-color: rgba(140, 9, 2, 0.2);
+    border-color: var(--goldfinch);
+}
+.progress-bar {
+    position: fixed; top: 0; left: 0; height: 4px;
+    background: var(--garnet); width: 0%; z-index: 1000;
+}
+
+/* ================= Navbar (Fokir Style) ================= */
+.navbar {
+    position: fixed; top: 0; width: 100%; padding: 25px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100; transition: all 0.4s ease;
+}
+.navbar.scrolled { background: rgba(33, 1, 0, 0.95); padding: 15px 5%; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+.logo { font-family: var(--font-heading); font-size: 2rem; color: var(--goldfinch); font-weight: 700; }
+.nav-links { list-style: none; display: flex; gap: 30px; }
+.nav-links a {
+    font-size: 1rem; font-weight: 600; text-transform: uppercase;
+    position: relative; transition: color 0.3s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--goldfinch); }
+.nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: -5px;
+    width: 100%; height: 2px; background: var(--garnet);
+    transform: scaleX(0); transform-origin: right; transition: transform 0.4s ease;
+}
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
+.hamburger { display: none; font-size: 1.8rem; cursor: pointer; color: var(--butter); }
+
+/* ================= Hero Section ================= */
+.hero {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; position: relative;
+    background: radial-gradient(circle at center, #3a0805 0%, var(--bistre) 70%);
+}
+.hero-content { z-index: 2; animation: fadeInUp 1.5s ease; padding: 0 20px; }
+.hero-subtitle { font-family: var(--font-heading); color: var(--indian-red); font-size: 1.5rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; }
+.hero-quote {
+  color: var(--butter, #e2b714) !important; /* لون ذهبي/كريمي دافئ مطابق للهوية */
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;      /* تباعد أنيق بين الحروف */
+  margin-top: 10px;
+  margin-bottom: 22px;
+  opacity: 0.85;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.hero-title { font-family: var(--font-heading); font-size: 4.5rem; line-height: 1.2; margin-bottom: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+.hero-desc { font-size: 1.1rem; max-width: 700px; margin: 0 auto 40px auto; color: #d1c5b8; }
+.btn-primary {
+    display: inline-block; padding: 15px 40px; background: transparent;
+    border: 2px solid var(--garnet); color: var(--butter);
+    font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+    position: relative; overflow: hidden; transition: 0.4s; cursor: none;
+}
+.btn-primary::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: var(--garnet); transition: 0.4s; z-index: -1;
+}
+.btn-primary:hover::before { left: 0; }
+.btn-primary:hover { color: #fff; box-shadow: 0 0 20px var(--garnet); }
+
+/* ================= Section Titles ================= */
+.section-title { font-family: var(--font-heading); font-size: 3rem; text-align: center; margin-bottom: 60px; color: var(--goldfinch); }
+
+/* ================= About Section (Royal Arch Frame & Wax Seal) ================= */
+.about { padding: 100px 0; background: #1a0100; }
+.about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; align-items: center; }
+
+.about-img-wrapper { 
+    position: relative; 
+    overflow: hidden; 
+}
+
+/* Royal Arch Frame Custom Styling */
+.about-img-wrapper.royal-arch-frame {
+    border-radius: 180px 180px 15px 15px;
+    border: 3px solid var(--goldfinch);
+    outline: 2px solid var(--garnet);
+    outline-offset: 4px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(230, 163, 65, 0.15);
+}
+
+.about-img { width: 100%; display: block; filter: grayscale(15%); transition: 0.5s; }
+.about-img-wrapper:hover .about-img { filter: grayscale(0%); transform: scale(1.05); }
+
+/* Royal Wax Seal Emblem */
+.grandmaster-seal {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 48px;
+    height: 48px;
+    background: radial-gradient(circle, var(--garnet) 0%, #4a0300 100%);
+    border: 2px solid var(--goldfinch);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6), inset 0 0 8px rgba(230, 163, 65, 0.4);
+    z-index: 10;
+    pointer-events: none;
+}
+.grandmaster-seal span {
+    color: var(--goldfinch);
+    font-size: 1.5rem;
+    line-height: 1;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+/* ================= About Section & Photo Harmonization ================= */
+.about { padding: 100px 0; background: #1a0100; }
+.about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; align-items: center; }
+
+/* إصلاح الخط واستعادة اللون الذهبي الأصلي */
+.about-text p {
+  font-size: 1.2rem;
+    line-height: 1.85;
+    margin-bottom: 18px;
+    color: var(--butter) !important;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* الحرف الذهبي الكبير */
+.dropcap {
+  font-size: 3.6rem;
+  float: left;
+  line-height: 0.8;
+  padding-right: 10px;
+  padding-top: 4px;
+  color: var(--goldfinch, var(--butter)) !important;
+  font-family: var(--font-heading);
+}
+
+.usp-highlight {
+  color: var(--goldfinch, var(--butter)) !important;
+  font-weight: 600;
+}
+.about-img-wrapper { 
+    position: relative; 
+    overflow: hidden; 
+}
+
+/* الإطار الملكي */
+.about-img-wrapper.royal-arch-frame {
+    border-radius: 180px 180px 15px 15px;
+    border: 3px solid var(--goldfinch);
+    outline: 2px solid var(--garnet);
+    outline-offset: 4px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(230, 163, 65, 0.15);
+}
+
+/* تعديل ألوان الصورة لتتناسب مع الثيم */
+.about-img { 
+    width: 100%; 
+    display: block; 
+    filter: sepia(0.35) hue-rotate(-20deg) contrast(1.15) brightness(0.85) saturate(0.8); 
+    transition: filter 0.5s ease, transform 0.5s ease; 
+}
+
+/* عند الهوفر على الصورة */
+.about-img-wrapper:hover .about-img { 
+    filter: sepia(0.15) hue-rotate(-10deg) contrast(1.1) brightness(0.92) saturate(0.95); 
+    transform: scale(1.04); 
+}
+
+/* طبقة الإضاءة العنابية لتنعيم الألوان */
+.about-img-wrapper.royal-arch-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(140, 9, 2, 0.2) 0%, rgba(33, 1, 0, 0.5) 100%);
+    mix-blend-mode: multiply;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+/* Fokir Social Overlay */
+.img-overlay {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 60px;
+    background: rgba(140, 9, 2, 0.9);
+    display: flex; justify-content: center; align-items: center;
+    transform: translateY(100%); transition: transform 0.4s ease-in-out;
+}
+.about-img-wrapper:hover .img-overlay { transform: translateY(0); }
+.social-icons a { color: #fff; font-size: 1.5rem; margin: 0 15px; transition: 0.3s; }
+.social-icons a:hover { color: var(--goldfinch); transform: translateY(-3px); }
+.about-text { font-family: var(--font-vintage); font-size: 1.4rem; line-height: 1.8; }
+.dropcap { font-size: 4rem; float: left; color: var(--goldfinch); line-height: 0.8; padding-right: 10px; font-family: var(--font-heading); }
+
+/* ================= Services (3D Hover & Fokir Lift) ================= */
+.services { padding: 100px 0; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; perspective: 1000px; }
+.service-card {
+    background: #140100; padding: 40px 20px; text-align: center;
+    border: 1px solid rgba(230, 163, 65, 0.1); border-radius: 10px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s;
+    transform-style: preserve-3d;
+}
+.service-card:hover {
+    transform: translateY(-15px) rotateX(5deg) rotateY(-5deg);
+    border-color: var(--garnet);
+    box-shadow: 0 15px 30px rgba(140, 9, 2, 0.3);
+}
+.service-icon { font-size: 3.5rem; color: var(--indian-red); margin-bottom: 20px; transition: 0.3s; }
+.service-card:hover .service-icon { color: var(--goldfinch); transform: scale(1.1); }
+.service-card h3 { font-family: var(--font-heading); color: var(--goldfinch); font-size: 1.8rem; margin-bottom: 10px; }
+.service-card h4 { font-size: 1rem; color: var(--butter); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ================= Portfolio (Fokir Hover & Zoom) ================= */
+.portfolio { padding: 100px 0; background: #1a0100; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.portfolio-item { position: relative; overflow: hidden; border-radius: 8px; cursor: none; }
+.portfolio-item img { width: 100%; height: 250px; object-fit: cover; transition: transform 0.6s ease; }
+.portfolio-item:hover img { transform: scale(1.1); }
+.portfolio-overlay {
+    position: absolute; inset: 0; background: rgba(33, 1, 0, 0.85);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    opacity: 0; transition: opacity 0.4s ease;
+}
+.portfolio-item:hover .portfolio-overlay { opacity: 1; }
+.view-icon {
+    font-size: 2.5rem; color: var(--garnet); margin-bottom: 15px;
+    transform: translateY(20px); transition: transform 0.4s ease 0.1s;
+}
+.portfolio-item:hover .view-icon { transform: translateY(0); color: var(--goldfinch); }
+.portfolio-overlay h3 { font-family: var(--font-heading); font-size: 1.5rem; transform: translateY(20px); transition: transform 0.4s ease 0.2s; }
+.portfolio-item:hover .portfolio-overlay h3 { transform: translateY(0); }
+
+/* ================= Testimonial Section (Certificate Frame) ================= */
+.testimonial { padding: 100px 0; }
+.testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; }
+
+.testi-card .card-inner-frame {
+    position: relative;
+    padding: 8px;
+    background: rgba(20, 1, 0, 0.8);
+    border: 2px solid var(--goldfinch);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.testi-card .card-inner-frame::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px dashed rgba(230, 163, 65, 0.35);
+    border-radius: 8px;
+    pointer-events: none;
+}
+.testi-card img { 
+    width: 100%; 
+    border-radius: 6px; 
+    border: 1px solid var(--garnet); 
+    filter: contrast(1.05); 
+    transition: 0.3s; 
+    display: block;
+}
+.testi-card:hover .card-inner-frame { 
+    transform: translateY(-5px); 
+    border-color: var(--garnet);
+    box-shadow: 0 15px 30px rgba(140, 9, 2, 0.4); 
+}
+
+/* ================= Blog Section (YouTube Video) ================= */
+.blog { 
+    padding: 100px 0; 
+    background: #1a0100; 
+}
+.video-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bistre);
+    border: 2px solid var(--garnet);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(140, 9, 2, 0.3);
+}
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+}
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+.video-info { 
+    padding: 25px; 
+    text-align: center; 
+}
+.video-info h3 { 
+    font-family: var(--font-heading); 
+    color: var(--goldfinch); 
+    font-size: 1.8rem; 
+    margin-bottom: 10px; 
+}
+.video-meta { 
+    font-size: 0.95rem; 
+    color: var(--butter); 
+}
+.video-meta i { 
+    margin-right: 5px;
+    color: var(--indian-red); 
+}
+
+/* ================= Contact Section (Fokir Focus) ================= */
+.contact { padding: 100px 0; text-align: center; }
+.contact-sub { max-width: 600px; margin: 0 auto 40px auto; color: #d1c5b8; }
+.contact-form { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.input-group { display: flex; gap: 20px; }
+.contact-form input, .contact-form textarea {
+    width: 100%; padding: 15px; background: transparent;
+    border: 1px solid rgba(254, 206, 121, 0.3); border-radius: 5px;
+    color: var(--butter); font-family: var(--font-body); font-size: 1rem;
+    outline: none; transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--garnet); box-shadow: 0 0 15px rgba(140, 9, 2, 0.4);
+}
+.contact-form .btn-primary { width: 100%; border-radius: 5px; }
+
+/* ================= Footer ================= */
+footer { background: #0a0000; padding: 40px 0; text-align: center; border-top: 2px solid var(--garnet); }
+.footer-icons { margin-bottom: 20px; }
+.footer-icons a { display: inline-block; width: 45px; height: 45px; line-height: 45px; border-radius: 50%; background: var(--bistre); border: 1px solid var(--garnet); color: var(--butter); font-size: 1.2rem; margin: 0 10px; transition: 0.4s; }
+.footer-icons a:hover { background: var(--garnet); color: #fff; transform: translateY(-5px); }
+
+/* ================= Keyframes ================= */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= Media Queries (Responsive) ================= */
+@media (max-width: 1024px) {
+    .hero-title { font-size: 3.5rem; }
+    .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    .hero-title { font-size: 2.5rem; }
+    .about-grid { grid-template-columns: 1fr; text-align: center; }
+    .about-img-wrapper.royal-arch-frame { border-radius: 120px 120px 15px 15px; }
+    .dropcap { float: none; display: inline-block; font-size: 3rem; }
+    .input-group { flex-direction: column; }
+    .cursor-dot, .cursor-outline { display: none; }
+    body, .btn-primary, .portfolio-item { cursor: auto; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+}
+/* ==================== Skills Section (Luxury & Matched Theme) ==================== */
+/* ==================== Skills Section (Rich Dark Burgundy) ==================== */
+.skills-section {
+  padding: 100px 0;
+  width: 100%;
+  background: linear-gradient(180deg, #160505 0%, #110303 100%); /* تدرج عنابي غامق جداً نقي بدون أي بهتان */
+  border-top: 1px solid rgba(226, 183, 20, 0.12);
+  border-bottom: 1px solid rgba(226, 183, 20, 0.12);
+}
+
+.skills-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.skills-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+/* توحيد خط العنوان الكبير مع باقي الأقسام */
+.skills-header .section-title {
+  font-family: var(--font-heading), 'Cormorant Garamond', serif;
+  color: var(--goldfinch, #e2b714);
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.skills-header .section-subtitle {
+  color: #d1d5db;
+  font-size: 1rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* شبكة الكروت */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+/* الكروت بنفس خلفية وبوردر بقية الأقسام */
+.skill-card {
+  background: rgba(18, 8, 8, 0.75);
+  border: 1px solid rgba(226, 183, 20, 0.2);
+  border-radius: 16px;
+  padding: 32px;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(226, 183, 20, 0.6);
+  box-shadow: 0 12px 35px rgba(226, 183, 20, 0.15);
+}
+
+.card-top {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* الأرقام بالخط الذهبي الفخم */
+.card-num {
+  font-family: var(--font-heading), 'Cormorant Garamond', serif;
+  font-size: 2.1rem;
+  color: var(--goldfinch, #e2b714);
+  font-weight: bold;
+}
+
+/* عناوين الكروت بنفس خط باقي الموقع */
+.skill-card h3 {
+    font-family: var(--font-heading), 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--butter) !important;
+    margin: 0;
+    font-weight: 600;
+}
+
+.card-desc {
+    color: #d1c5b8 !important;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* شارات التقنيات بلون ذهبي ناعم وراقٍ */
+.tech-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(226, 183, 20, 0.06);
+    border: 1px solid rgba(226, 183, 20, 0.25);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    color: var(--butter) !important;
+    transition: all 0.3s ease;
+}
+
+.badge i {
+  font-size: 1.1rem;
+}
+
+.skill-card:hover .badge {
+  border-color: rgba(226, 183, 20, 0.5);
+  background: rgba(226, 183, 20, 0.14);
+  color: #ffffff;
+}
+/* ================= Pop-Out Photo Animation ================= */
+.royal-arch-frame {
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s ease;
+    cursor: pointer;
+}
+
+.royal-arch-frame.pop-out-active {
+    transform: scale(1.08) translateY(-12px);
+    box-shadow: 0 25px 50px rgba(230, 163, 65, 0.4), 0 0 30px rgba(140, 9, 2, 0.6);
+    border-color: var(--goldfinch);
+}
+
+.royal-arch-frame.pop-out-active .about-img {
+    filter: sepia(0) contrast(1.1) brightness(1);
+}
+
+/* ================= Mobile Nav Display ================= */
+@media (max-width: 768px) {
+    .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(33, 1, 0, 0.98);
+        padding: 25px 0;
+        border-bottom: 2px solid var(--garnet);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+    }
+}
+/* ==========================================
+Royal Footer & Logo Seal Styles
+========================================== */
+.royal-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px 30px;
+    background: #080808;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    margin-top: 60px;
+} */
+
+.footer-seal {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 28px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 60px;
+    background: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(8px);
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+/* تأثير التوهج الذهبي عند مرور الماوس */
+.footer-seal:hover {
+    border-color: #d4af37;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+    transform: translateY(-4px);
+}
+
+.king-logo-svg {
+    width: 58px;
+    height: 58px;
+    filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.5));
+    transition: transform 0.4s ease;
+}
+
+.footer-seal:hover .king-logo-svg {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.seal-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.brand-title {
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #d4af37;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.brand-subtitle {
+    font-size: 0.65rem;
+    letter-spacing: 2.5px;
+    color: #b3b3b3;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+.copyright-text {
+    margin-top: 25px;
+    font-size: 0.8rem;
+    color: #666666;
+    letter-spacing: 1px;
+} 
+/* Header Brand & Logo Styles */
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.header-brand:hover {
+    transform: scale(1.03);
+}
+
+.header-king-svg {
+    width: 32px;
+    height: 32px;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.4));
+}
+
+.header-brand-name {
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #d4af37;
+    letter-spacing: 1.5px;
+}
+
+.header-brand-name .dot {
+    color: #e74c3c;
+}
+/* ==========================================
+   Unified Royal Footer Styles
+========================================== */
+.royal-footer {
+    background: #080808;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    padding: 40px 10% 25px;
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* الحاوية الرئيسية لتوزيع اللوجو والأيقونات جنباً إلى جنب */
+.footer-container {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* تصميم الختم البيضاوي الأصلي مع التوهج والـ Hover */
+.footer-seal {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 24px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 60px;
+    background: rgba(18, 18, 18, 0.85);
+    backdrop-filter: blur(8px);
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.footer-seal:hover {
+    border-color: #d4af37;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+    transform: translateY(-4px);
+}
+
+.king-logo-svg {
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+    transition: transform 0.4s ease;
+}
+
+.footer-seal:hover .king-logo-svg {
+    transform: scale(1.1) rotate(-4deg);
+}
+
+.seal-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.brand-title {
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #d4af37;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.brand-subtitle {
+    font-size: 0.58rem;
+    letter-spacing: 2px;
+    color: #b3b3b3;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+/* أيقونات التواصل الاجتماعي */
+.footer-socials {
+    display: flex;
+    gap: 14px;
+}
+
+.footer-socials a {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: rgba(20, 20, 20, 0.7);
+    color: #d4af37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.footer-socials a:hover {
+    background: #d4af37;
+    color: #080808;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.5);
+    transform: translateY(-3px);
+}
+
+/* النص الختامي للحقوق */
+.copyright-text {
+    font-size: 0.8rem;
+    color: #777777;
+    letter-spacing: 1px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+/* التجاوب مع الشاشات الصغيرة (الموبايل) */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+}
